@@ -29,7 +29,12 @@ def run(config, on_epoch=None):
 
     path = Path(config.model_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(model.state_dict(), path)
+    torch.save({
+        "weights": model.state_dict(),
+        "hidden_size": config.hidden_size,
+        "activation": config.activation,
+        "test_accuracy": history[-1]["test_accuracy"],
+    }, path)
     return model, history
 
 

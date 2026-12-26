@@ -2,10 +2,12 @@
 
 ![tests](https://github.com/MrMazen101/mnist-neural-network/actions/workflows/tests.yml/badge.svg)
 
-A small PyTorch network that recognises handwritten digits, with a Streamlit dashboard for trying
-different training settings.
+A small PyTorch network that recognises handwritten digits, with a Streamlit app that shows its answers, its
+mistakes and the effect of different training settings.
 
 **Test accuracy: 96.7%** after 10 epochs, on 10,000 images the network did not train on.
+
+![Reading digits, looking at mistakes and training a new network](docs/demo.gif)
 
 ![Test accuracy by epoch](docs/accuracy.png)
 
@@ -16,11 +18,11 @@ with these settings brings little.
 
 ```bash
 pip install -r requirements.txt
-python train.py            # train from the command line
-streamlit run app.py       # or use the dashboard
+streamlit run app.py       # the app, with a trained network included
+python train.py            # train it again
 ```
 
-MNIST downloads automatically on the first run. Options for `train.py`: `--epochs`, `--batch-size`,
+MNIST (10 MB) downloads automatically the first time you train. Options for `train.py`: `--epochs`, `--batch-size`,
 `--learning-rate` and `--activation` (`relu`, `tanh` or `sigmoid`).
 
 ## Network
@@ -33,7 +35,8 @@ MNIST downloads automatically on the first run. Options for `train.py`: `--epoch
 | `dataset.py` | MNIST training and test data |
 | `engine.py` | Training loop and accuracy |
 | `train.py` | Command line training |
-| `app.py` | Dashboard |
+| `predict.py` | Reads digits with the trained network |
+| `app.py` | The app |
 
 ## Tests
 
@@ -42,4 +45,9 @@ pip install pytest
 pytest
 ```
 
-The tests use generated images, so they do not download MNIST.
+The tests use generated images, and the samples in this repository, so they do not download MNIST.
+
+## Data
+
+[MNIST](https://keras.io/api/datasets/mnist/) by Yann LeCun and Corinna Cortes, shared under
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). `samples/digits.npz` holds the first 1,000 test images.

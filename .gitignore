@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 venv/
 
-# Downloaded data and saved models
+# Downloaded data and your own training runs
 data/
-models/
+models/*
+!models/mnist_mlp.pt
